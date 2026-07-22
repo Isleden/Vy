@@ -1,0 +1,26 @@
+:root {
+  --color-peach: #ffbe91;
+  --color-sand: #ffddb0;
+  --color-cream: #fffce1;
+  --color-sky: #cfebff;
+
+  --color-text: #3a2e25;
+  --color-border: #e8d5bd;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--color-cream);
+  color: var(--color-text);
+}
+
+button {
+  font-family: inherit;
+}

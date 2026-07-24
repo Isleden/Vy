@@ -5,6 +5,11 @@ async function request(path, options) {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+
+  if (res.status === 204) {
+    return null;
+  }
+
   const data = await res.json();
   if (!res.ok) {
     throw new Error(data.error || "Request failed");
@@ -12,12 +17,20 @@ async function request(path, options) {
   return data;
 }
 
-export function listVinyl() {
-  return request("/api/vinyl", { method: "GET" });
+export function listVinyl({ all = false } = {}) {
+  return request(`/api/vinyl${all ? "?all=true" : ""}`, { method: "GET" });
 }
 
 export function createVinyl(payload) {
   return request("/api/vinyl", { method: "POST", body: JSON.stringify(payload) });
+}
+
+export function updateVinyl(hash, payload) {
+  return request(`/api/vinyl/${hash}`, { method: "PUT", body: JSON.stringify(payload) });
+}
+
+export function deleteVinyl(hash) {
+  return request(`/api/vinyl/${hash}`, { method: "DELETE" });
 }
 
 export function createOrder(payload) {

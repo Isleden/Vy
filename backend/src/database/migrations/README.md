@@ -2,7 +2,7 @@
 
 Plain SQL files, applied in filename order.
 
-**Option A — Supabase dashboard:** open your project's SQL Editor and paste each file's contents in, in order (001, then 002).
+**Option A — Supabase dashboard:** open your project's SQL Editor and paste each file's contents in, in order (001, then 002, then 003).
 
 **Option B — Supabase CLI:**
 ```bash
@@ -20,3 +20,5 @@ The original spec listed `blockchain_hash` as the primary key on both tables, bu
 - `status` gained a third value, `'failed'`, and both tables gained an `error_message` column — needed to satisfy the "error handling for failed transactions" requirement; without them a failed blockchain call had nowhere to record what happened.
 
 The public API request/response shapes are unchanged — clients still pass/receive `vinyl_hash` and `blockchain_hash`, never the internal `id`.
+
+`vinyl_records.image_url` (added in 003) is a plain text URL supplied by the client — cover images are linked, not uploaded/stored by this app.

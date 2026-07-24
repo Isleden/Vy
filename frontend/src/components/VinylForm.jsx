@@ -1,11 +1,28 @@
-import { useState } from "react";
-import { createVinyl } from "../api/client.js";
+import { useState, useEffect } from "react";
+import { createVinyl, updateVinyl } from "../api/client.js";
 
-export default function VinylForm({ onCreated }) {
-  const [form, setForm] = useState({ title: "", artist: "", price: "" });
+const EMPTY_FORM = { title: "", artist: "", price: "", image_url: "" };
+
+export default function VinylForm({ editing, onSaved, onCancelEdit }) {
+  const [form, setForm] = useState(EMPTY_FORM);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (editing) {
+      setForm({
+        title: editing.title,
+        artist: editing.artist,
+        price: String(editing.price),
+        image_url: editing.image_url || "",
+      });
+    } else {
+      setForm(EMPTY_FORM);
+    }
+    setResult(null);
+    setError(null);
+  }, [editing]);
 
   function updateField(field, value) {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -17,14 +34,18 @@ export default function VinylForm({ onCreated }) {
     setResult(null);
     setError(null);
 
+    const payload = {
+      title: form.title,
+      artist: form.artist,
+      price: Number(form.price),
+      image_url: form.image_url,
+    };
+
     try {
-      const data = await createVinyl({
-        title: form.title,
-        artist: form.artist,
-        price: Number(form.price),
-      });
+      const data = editing ? await updateVinyl(editing.blockchain_hash, payload) : await createVinyl(payload);
       setResult(data);
-      onCreated?.();
+      onSaved?.();
+      if (!editing) setForm(EMPTY_FORM);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -34,7 +55,7 @@ export default function VinylForm({ onCreated }) {
 
   return (
     <div className="card">
-      <h2>Add Vinyl Record</h2>
+      <h2>{editing ? "Edit Vinyl Record" : "Add Vinyl Record"}</h2>
       <form onSubmit={handleSubmit}>
         <div className="field">
           <label htmlFor="title">Title</label>
@@ -66,9 +87,24 @@ export default function VinylForm({ onCreated }) {
             required
           />
         </div>
+        <div className="field">
+          <label htmlFor="image_url">Cover Image URL</label>
+          <input
+            id="image_url"
+            type="url"
+            placeholder="https://…"
+            value={form.image_url}
+            onChange={(e) => updateField("image_url", e.target.value)}
+          />
+        </div>
         <button className="submit-btn" type="submit" disabled={submitting}>
-          {submitting ? "Submitting to chain…" : "Create Vinyl Record"}
+          {submitting ? "Submitting to chain…" : editing ? "Save Changes" : "Create Vinyl Record"}
         </button>
+        {editing && (
+          <button className="modal-close" type="button" onClick={onCancelEdit}>
+            Cancel Edit
+          </button>
+        )}
       </form>
 
       {result && (

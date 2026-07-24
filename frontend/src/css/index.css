@@ -1,11 +1,11 @@
 :root {
-  --color-peach: #ffbe91;
-  --color-sand: #ffddb0;
-  --color-cream: #fffce1;
-  --color-sky: #cfebff;
+  --color-black: #000000;
+  --color-crimson: #cf0f47;
+  --color-red: #ff0b55;
+  --color-pink: #ffdede;
 
-  --color-text: #3a2e25;
-  --color-border: #e8d5bd;
+  --color-text: var(--color-black);
+  --color-border: rgba(207, 15, 71, 0.25);
 
   color-scheme: light;
 }
@@ -17,7 +17,7 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  background: var(--color-cream);
+  background: var(--color-pink);
   color: var(--color-text);
 }
 
